@@ -550,9 +550,9 @@ install_deps() {
         apt-get -y install doxygen doxygen-gui graphviz rsync libcurl4-openssl-dev
         apt-get -y install libcurl4-openssl-dev libre2-dev pkg-config libtirpc-dev libev-dev
         #apt-get -y install --download-only percona-xtrabackup-80=8.0.35-33-1.${DIST}
-        apt-get -y install --download-only percona-xtrabackup-84=8.4.0-6-1.${DIST}
+        apt-get -y install --download-only percona-xtrabackup-84=8.4.0-8-1.${DIST}
         apt-get -y install --download-only percona-xtrabackup-96=9.6.0-1-1.${DIST}
-        apt-get -y install --download-only percona-xtrabackup-97=9.7.1~rc1-1.${DIST}
+        apt-get -y install --download-only percona-xtrabackup-97=9.7.2-3-1.${DIST}
         if [ x"${DIST}" = xnoble -o x"${DIST}" = xtrixie ]; then
             apt-get -y install gcc-13 g++-13
             update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 100
@@ -1140,7 +1140,7 @@ build_tarball(){
         # (3)
         mkdir pxb-9.7
         pushd pxb-9.7
-        yumdownloader percona-xtrabackup-97-9.7.1
+        yumdownloader percona-xtrabackup-97-9.7.2
         rpm2cpio *.rpm | cpio --extract --make-directories --verbose
         mv usr/bin ./
         mv usr/lib* ./

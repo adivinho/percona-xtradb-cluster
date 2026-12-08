@@ -752,7 +752,7 @@ popd
 
 mkdir pxb-9.7
 pushd pxb-9.7
-yumdownloader percona-xtrabackup-97-9.7.1
+yumdownloader percona-xtrabackup-97-9.7.2
 rpm2cpio *.rpm | cpio --extract --make-directories --verbose
 mv usr/bin ./
 mv usr/lib64 ./
